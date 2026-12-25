@@ -1,0 +1,39 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_tmp*/
+.ultralytics/
+.dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Road footage, results and model weights never go into Git
+inputs/*
+!inputs/README.md
+outputs/
+recordings/
+logs/
+scenes/
+models/
+*.pt
+*.onnx
+*.engine
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Personal build guide
+TrafficLens_Claude_Code.md
+
+# Dashboard: results stay on this computer. Its finished page in trafficlens/static is kept.
+data/
+backups/
+node_modules/

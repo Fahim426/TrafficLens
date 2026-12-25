@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrafficLens field checklist</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font: 9.6pt/1.32 "Segoe UI", Arial, sans-serif; color: #111; background: #fff; max-width: 186mm; margin: 6mm auto; padding: 0 3mm; }
+  h1 { font-size: 15pt; margin: 0; }
+  h2 { font-size: 10.6pt; margin: 2.6mm 0 .8mm; border-bottom: 1px solid #111; }
+  p { margin: .8mm 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding-left: 5.2mm; position: relative; margin: .75mm 0; }
+  li::before { content: ""; position: absolute; left: 0; top: .7mm; width: 2.9mm; height: 2.9mm; border: 1px solid #111; }
+  code { font: 9pt Consolas, monospace; background: #eee; padding: 0 1mm; }
+  table { border-collapse: collapse; width: 100%; margin: 1.2mm 0; }
+  th, td { border: 1px solid #777; padding: .7mm 1.5mm; text-align: left; font-weight: normal; height: 5.6mm; }
+  th { background: #eee; }
+  .line { display: inline-block; border-bottom: 1px solid #111; min-width: 24mm; height: 3.6mm; }
+  @media print { body { margin: 0; padding: 0; max-width: none; } code, th { background: none; } code { font-weight: bold; } }
+</style>
+</head>
+<body>
+<h1>TrafficLens field checklist</h1>
+<p>For the person setting up at the road. Work from top to bottom. The README has the details of each step.</p>
+<p>Survey name <span class="line" style="min-width:52mm"></span> Start date <span class="line"></span> End date <span class="line"></span></p>
+
+<h2>1. Before going to the road</h2>
+<ul>
+  <li>The owner of the place agrees to the camera and the power supply. It looks at the road, not into homes.</li>
+  <li>The dates are two typical weeks: no Onam, long holiday, election, temple festival or road works.</li>
+  <li><code>.\setup.bat</code> has finished on this laptop, and Windows is up to date, with updates paused until after the survey.</li>
+  <li>Camera, router and laptop are on the same network. The camera has a fixed address and gives 25 or 30 FPS.</li>
+  <li>Tailscale works on the laptop and the phone, the phone is paired, and <code>.\run.bat --test-alert</code> gives an email.</li>
+  <li>Camera and router are on a UPS. The laptop is plugged in, with the lid open and air around it.</li>
+</ul>
+
+<h2>2. Camera and counting lines</h2>
+<ul>
+  <li>The camera is fixed firmly, and sees both directions and both footpaths. Large vehicles do not hide the others.</li>
+  <li><code>.\start.bat --setup</code> Draw the lines close to the camera, away from the junction. Give each direction a clear name.</li>
+  <li>Watch 20 vehicles and a few people cross. Each one is counted once, in the right direction.</li>
+</ul>
+
+<h2>3. Trial: two hours, then one full day</h2>
+<ul>
+  <li><code>.\start.bat</code> Press <b>Start counting</b> as a <b>Camera test</b>. After two hours there is no red warning.</li>
+  <li>Unplug the camera's network for one minute. Counting comes back alone, and the gap is listed as missing time.</li>
+  <li>Close TrafficLens with <b>Ctrl+C</b>, then <code>.\unattended.bat on</code> Restart the laptop without signing in. The phone shows <b>Counting</b> in about 3 minutes.</li>
+  <li>Switch the router off for 15 minutes. An alert email comes, and another when it is back.</li>
+  <li>Run one full day, with the night. Under <b>Survey report</b>, nearly all full hours are valid.</li>
+</ul>
+
+<h2>4. Check the counts by hand</h2>
+<ul>
+  <li>In <b>Survey report</b>, press <b>Record a 10-minute check clip</b>. Count it on the laptop, one direction at a time, then type in your numbers. Clips are deleted after 7 days.</li>
+  <li>During the trial: one clip by day and one by night. If the difference is over 10%, improve the camera or the lines first.</li>
+  <li>During the survey: enough clips for 200 vehicles in each box. A report shows only the checks made in its own survey.</li>
+</ul>
+<table>
+  <tr><th style="width:34%">Vehicles counted by hand</th><th>Daylight</th><th>Dusk</th><th>Night</th><th>Rain</th></tr>
+  <tr><td>Direction 1:</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>Direction 2:</td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>5. The two-week survey</h2>
+<ul>
+  <li>Stop the test. Start a new count as a <b>Field survey</b>. Do not touch the camera after this.</li>
+  <li>Every day, from the phone: it says <b>Counting</b>, there are no warnings, and missing time is short.</li>
+  <li>Mark a hartal, festival, accident or road works under <b>Each day</b>. Public holidays are marked already.</li>
+  <li>Once a week: press <b>Back up everything</b>, and copy the new file from <code>backups</code> to a USB drive.</li>
+</ul>
+
+<h2>6. Measure for the planned screen</h2>
+<ul>
+  <li>From where a driver can first read the screen to where they pass it: <span class="line"></span> metres, by <span class="line"></span></li>
+  <li>Speed: time 30 or more vehicles between two marks. Metres ÷ seconds × 3.6 = <span class="line"></span> km/h</li>
+  <li>Direction that faces the screen: <span class="line"></span> Screen on from <span class="line" style="min-width:14mm"></span> to <span class="line" style="min-width:14mm"></span> </li>
+  <li>Type all of this into <b>The planned screen</b> on the page.</li>
+</ul>
+
+<h2>7. At the end</h2>
+<ul>
+  <li>Press <b>Stop counting</b>. Save the <b>Survey report PDF</b>, back up once more, and copy both to a USB drive.</li>
+  <li><code>.\unattended.bat off</code> Pause the check on Healthchecks.io, and allow Windows updates again.</li>
+  <li>Before buying a screen: site and advertising permissions are clear, and real advertisers are interested. The report counts passing traffic, not people who looked at an advertisement.</li>
+</ul>
+</body>
+</html>

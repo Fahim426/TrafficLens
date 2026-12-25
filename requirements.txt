@@ -1,0 +1,11 @@
+# PyTorch is NOT listed here on purpose: setup.bat installs the right build
+# first (CUDA for NVIDIA laptops, CPU otherwise). A plain "pip install torch"
+# on Windows gives a CPU-only build.
+ultralytics==8.4.254
+opencv-python>=4.10,<5
+lap==0.5.14
+# Dashboard. Its web page is already built, so Node.js is not needed.
+fastapi==0.168.4
+uvicorn==0.58.0
+reportlab==5.2.0
+pytest==9.2.0
